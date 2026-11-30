@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0044)https://yesenialeal-dot.github.io/versiones/ -->
+<!-- saved from url=(0062)file:///C:/Users/yesenia.leal/Downloads/updated_dashboard.html -->
 <html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <!-- Fuentes Google: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com/">
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-    <link href="./index_files/css2" rel="stylesheet">
+    <link href="./Dashboard de Versiones - Control de Software_files/css2" rel="stylesheet">
     
     <style>
         :root {
@@ -266,7 +266,7 @@
         }
 
         tr {
-            position: relative; /* Para el posicionamiento del botón eliminar fuera de flujo */
+            position: relative;
         }
 
         th {
@@ -279,7 +279,6 @@
             font-weight: 600;
         }
 
-        /* Anchos exactos solicitados */
         th.col-cliente, td.col-cliente {
             width: 50%;
             text-align: left;
@@ -295,7 +294,6 @@
             text-align: center;
         }
 
-        /* Bordes inferiores limpios en las celdas td */
         td {
             padding: 0.75rem 0.75rem;
             border-bottom: 1px solid var(--border-color);
@@ -333,6 +331,12 @@
             font-weight: 600;
             color: var(--text-primary);
             vertical-align: middle;
+        }
+
+        /* Indicador visual sutil en clientes que tienen fecha de validación */
+        .client-name[data-validacion]:not([data-validacion=""]) {
+            cursor: help;
+            border-bottom: 1px dotted var(--text-muted);
         }
 
         /* Badges de Versión */
@@ -413,6 +417,41 @@
             color: var(--text-primary);
         }
 
+        /* Tooltip flotante global */
+        #client-tooltip {
+            position: fixed;
+            background-color: var(--text-primary);
+            color: var(--bg-card);
+            padding: 0.45rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -100%);
+            transition: opacity 0.15s ease, visibility 0.15s ease;
+            z-index: 9999;
+            white-space: nowrap;
+        }
+
+        #client-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--text-primary) transparent transparent transparent;
+        }
+
+        #client-tooltip.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
         @media (max-width: 900px) {
             .tables-grid {
                 flex-direction: column;
@@ -429,18 +468,18 @@
             <!-- FECHA DE ACTUALIZACIÓN -->
             <div class="update-date-card">
                 <span class="update-date-label">📅 Actualizado:</span>
-                <span class="update-date-val" id="last-update-val">05/Nov/2026</span>
+                <span class="update-date-val" id="last-update-val">27/Nov/2026</span>
             </div>
 
             <!-- TARJETAS API_OC -->
             <div class="api-oc-card">
                 <span class="api-oc-label">Api_OC Prod:</span>
-                <span class="api-oc-pill pill-prod" id="api-oc-prod-val">v1.2.6</span>
+                <span class="api-oc-pill pill-prod" id="api-oc-prod-val">v1.4.7</span>
             </div>
 
             <div class="api-oc-card">
                 <span class="api-oc-label">Api_OC Integ:</span>
-                <span class="api-oc-pill pill-integ" id="api-oc-integ-val">v1.4.6</span>
+                <span class="api-oc-pill pill-integ" id="api-oc-integ-val">v1.4.7</span>
             </div>
 
             <button class="btn-toggle" onclick="toggleDarkMode()">
@@ -451,7 +490,7 @@
 
     <!-- Indicador de modo edición -->
     <div id="edit-mode-indicator" style="display: none;">
-        <span>✏️ Modo Edición Activo — Haz clic en cualquier texto para modificarlo. Atajo: <code>Ctrl + Alt + E</code></span>
+        <span>✏️ Modo Edición Activo — Clic izquierdo para editar texto | Clic derecho en cliente para fecha de validación. Atajo: <code>Ctrl + Alt + E</code></span>
         <button class="btn-toggle" onclick="desactivarModoEdicion()" style="border-color: var(--edit-banner-border)">Salir de edición</button>
     </div>
 
@@ -462,7 +501,7 @@
             <div class="table-header">
                 <div class="table-title">
                     <span>🟢 PRODUCCIÓN</span>
-                    <span class="badge-count" id="count-prod">21</span>
+                    <span class="badge-count" id="count-prod">18</span>
                 </div>
             </div>
             <table id="table-prod">
@@ -475,114 +514,97 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">AGRIZAR</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.36</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.2.31</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">AGRIZAR</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.8</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.2.56</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">ASCENDUM</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">ASCENDUM</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.1.2</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.75</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name">DBG</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name" data-validacion="08/10/2026">DBG</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.2.10</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.1.11</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name">JAROPAMEX</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name" data-validacion="04/11/2026">JAROPAMEX</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.2.10</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.1.11</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name">JTEKT</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name" data-validacion="27/10/2026">JTEKT</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.2.36</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.2.31</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name">LATECOERE</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name" data-validacion="20/02/2026">LATECOERE</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.0.53</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.58</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">MARAGA</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">MARAGA</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.8</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.2.56</span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">SIMEC</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.0.65</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.0.72</span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">TOKAI</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.0.65</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.0.72</span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">ARIES</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.8</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.2.56</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="29/10/2026">FEMA</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.2.18</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.2.10</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">SIMEC</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.0.65</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.0.72</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">TOKAI</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.0.65</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.0.72</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">ARIES</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name" data-validacion="30/09/2026">JOYSONSAFETY</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.2.10</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.1.11</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name">AVALANZ</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.0.62.1</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.0.67</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">FEMA</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.18</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.2.10</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-amber"></span><span class="client-name">JOYSONSAFETY</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.10</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.1.11</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">KIPP</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">KIPP</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.0.65</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.72</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">LEADEC</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="30/07/2026">LEADEC</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.1.2</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.74</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">MITSUBISHI</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="18/09/2026">MITSUBISHI</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.0.53</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.58</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">SACKKRAFT</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="23/04/2026">SACKKRAFT</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.0.64</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.70</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">STUCKI</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">STUCKI</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.1.2</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.0.74</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">HELLERMANTYTON</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.18</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.2.10</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name" data-validacion="27/11/2026">SAAS</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.8</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.2.56</span></td>
                     </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-pink"></span><span class="client-name">SAAS</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.5</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.1.7.2</span></td>
-                    </tr>
-                <tr>
-            <td class="col-cliente">
-                <button class="btn-delete-row" onclick="deleteRow(this)">×</button>
-                <span class="status-dot dot-blue"></span>
-                <span class="client-name">TYSON</span>
-            </td>
-            <td class="col-front"><span class="ver-pill ver-front">v1.2.11</span></td>
-            <td class="col-back"><span class="ver-pill ver-back">v1.0.5</span></td>
-        </tr></tbody>
+                </tbody>
             </table>
             <button class="btn-add-row" onclick="addRow('table-prod')">+ Agregar Cliente</button>
         </div>
@@ -592,7 +614,7 @@
             <div class="table-header">
                 <div class="table-title">
                     <span>⚡ INTEGRACIONES</span>
-                    <span class="badge-count" id="count-integ">5</span>
+                    <span class="badge-count" id="count-integ">4</span>
                 </div>
             </div>
             <table id="table-integ">
@@ -605,30 +627,24 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name">ARIES</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.34</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.2.26</span></td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name">ACS</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.3.2</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.2.47</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name">DEV</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.34</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name" data-validacion="">ARIES</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.6</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.2.26</span></td>
                     </tr>
                     <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name">MARAGA</span></td>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name" data-validacion="">ACS</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.8</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.2.26</span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name" data-validacion="">DEV</span></td>
+                        <td class="col-front"><span class="ver-pill ver-front">v1.3.3</span></td>
+                        <td class="col-back"><span class="ver-pill ver-back">v1.2.26</span></td>
+                    </tr>
+                    <tr>
+                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-blue"></span><span class="client-name" data-validacion="">MARAGA</span></td>
                         <td class="col-front"><span class="ver-pill ver-front">v1.2.36</span></td>
                         <td class="col-back"><span class="ver-pill ver-back">v1.2.34</span></td>
-                    </tr>
-                    <tr>
-                        <td class="col-cliente"><button class="btn-delete-row" onclick="deleteRow(this)">×</button><span class="status-dot dot-purple"></span><span class="client-name">TYSON</span></td>
-                        <td class="col-front"><span class="ver-pill ver-front">v1.2.11</span></td>
-                        <td class="col-back"><span class="ver-pill ver-back">v1.0.5</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -637,6 +653,9 @@
 
     </div>
 </div>
+
+<!-- Contenedor del Tooltip flotante -->
+<div id="client-tooltip" class="" style="left: 197.144px; top: 140.688px;">Última validación: 27/11/2026</div>
 
 <script>
     const CONTRASEÑA_CORRECTA = '1234';
@@ -693,7 +712,7 @@
             <td class="col-cliente">
                 <button class="btn-delete-row" onclick="deleteRow(this)">×</button>
                 <span class="status-dot dot-blue"></span>
-                <span class="client-name" contenteditable="true">NUEVO_CLIENTE</span>
+                <span class="client-name" data-validacion="" contenteditable="true">NUEVO_CLIENTE</span>
             </td>
             <td class="col-front"><span class="ver-pill ver-front" contenteditable="true">v1.0.0</span></td>
             <td class="col-back"><span class="ver-pill ver-back" contenteditable="true">v1.0.0</span></td>
@@ -729,11 +748,11 @@
             prod: document.querySelector('#table-prod tbody').innerHTML,
             integ: document.querySelector('#table-integ tbody').innerHTML
         };
-        localStorage.setItem('versiones_dashboard_v2', JSON.stringify(data));
+        localStorage.setItem('versiones_dashboard_v3', JSON.stringify(data));
     }
 
     function cargarEstado() {
-        const saved = localStorage.getItem('versiones_dashboard_v2');
+        const saved = localStorage.getItem('versiones_dashboard_v3');
         if (saved) {
             const data = JSON.parse(saved);
             if (data.last_update) document.getElementById('last-update-val').textContent = data.last_update;
@@ -746,7 +765,43 @@
     }
 
     cargarEstado();
+
+    // --- LÓGICA DEL TOOLTIP DE VALIDACIÓN ---
+    const tooltip = document.getElementById('client-tooltip');
+
+    document.addEventListener('mouseover', function(e) {
+        const clientEl = e.target.closest('.client-name');
+        if (clientEl && clientEl.dataset.validacion && clientEl.dataset.validacion.trim() !== '') {
+            tooltip.textContent = `Última validación: ${clientEl.dataset.validacion.trim()}`;
+            const rect = clientEl.getBoundingClientRect();
+            tooltip.style.left = `${rect.left + (rect.width / 2)}px`;
+            tooltip.style.top = `${rect.top - 8}px`;
+            tooltip.classList.add('visible');
+        }
+    });
+
+    document.addEventListener('mouseout', function(e) {
+        if (e.target.closest('.client-name')) {
+            tooltip.classList.remove('visible');
+        }
+    });
+
+    // En Modo Edición (Ctrl+Alt+E), clic derecho sobre un cliente cambia su fecha de validación
+    document.addEventListener('contextmenu', function(e) {
+        if (!editMode) return;
+        const clientEl = e.target.closest('.client-name');
+        if (clientEl) {
+            e.preventDefault();
+            const actual = clientEl.dataset.validacion || '';
+            const nuevaFecha = prompt(`Fecha de última validación para ${clientEl.textContent.trim()} (deja vacío para quitar):`, actual);
+            if (nuevaFecha !== null) {
+                clientEl.dataset.validacion = nuevaFecha.trim();
+                guardarEstado();
+            }
+        }
+    });
 </script>
+
 
 
 </body></html>
